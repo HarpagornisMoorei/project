@@ -13,7 +13,7 @@ func switchPosition(vector,x): #custom position
 		globalPosition =vector
 		print(vector, "vector")
 		if slotSignal.slotID == 1: #change save directory
-			file = FileAccess.open("user://saveSlot1Position.json", FileAccess.WRITE)
+			file = FileAccess.open("user://Slot1/savePosition.json", FileAccess.WRITE)
 		elif  slotSignal.slotID == 2:
 			file = FileAccess.open("user://Slot2/savePosition.json", FileAccess.WRITE)
 		var savedData= {}

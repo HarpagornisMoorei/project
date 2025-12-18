@@ -6,12 +6,12 @@ func _pressed():
 	var dir = DirAccess.make_dir_absolute("user://Slot1")
 	var test 
 	
-	var file = FileAccess.open("user://saveSlot1Scene.json", FileAccess.READ)
+	var file = FileAccess.open("user://Slot1/saveScene.json", FileAccess.READ)
 	
 		
 	
 
-	var filePosition = FileAccess.open("user://saveSlot1Position.json", FileAccess.READ) #C:\Users\obrad\AppData\Roaming\Godot\app_userdata\training
+	var filePosition = FileAccess.open("user://Slot1/savePosition.json", FileAccess.READ) #C:\Users\obrad\AppData\Roaming\Godot\app_userdata\training
 	var json = file.get_as_text()
 	var jsonP = filePosition.get_as_text()
 	var savedData = JSON.parse_string(json)

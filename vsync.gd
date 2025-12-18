@@ -29,14 +29,6 @@ func _on_toggled(toggled_on: bool) -> void:
 	if toggled_on == false:
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 		print(DisplayServer.window_get_vsync_mode())
-		
-	#save to file
 	self.visible = true
-	file = FileAccess.open("user://options.json", FileAccess.WRITE)
-	var saved = {}
-	saved["Vsync"] =toggled_on
-	var json = JSON.stringify(saved)
-	file.store_string(json)
-	file.close()
-
+	saveOptions.save.emit(toggled_on, "Vsync")
 	pass # Replace with function body.

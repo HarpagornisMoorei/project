@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://d25qvqwg4msba"]
+
+[ext_resource type="Script" uid="uid://bsysxqv5xklmu" path="res://cutscene_camera.gd" id="1_kpxeg"]
+
+[node name="cutsceneCamera" type="Node3D"]
+script = ExtResource("1_kpxeg")
+
+[node name="Camera3D" type="Camera3D" parent="."]

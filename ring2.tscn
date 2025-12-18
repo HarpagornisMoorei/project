@@ -1,10 +1,12 @@
-[gd_scene load_steps=15 format=3 uid="uid://dsv54llb5k4g4"]
+[gd_scene load_steps=19 format=3 uid="uid://dsv54llb5k4g4"]
 
 [ext_resource type="PackedScene" uid="uid://dqwyt2f6fb2gu" path="res://player.tscn" id="1_hu2nu"]
 [ext_resource type="Script" uid="uid://ciad37phvnpva" path="res://ring_2_to_ring_1.gd" id="3_xhyw3"]
 [ext_resource type="Script" uid="uid://df7dd4ssia7h2" path="res://saverloader_ring_2.gd" id="4_hqms2"]
 [ext_resource type="PackedScene" uid="uid://d1klqdq5x85q4" path="res://exit.tscn" id="4_xhyw3"]
 [ext_resource type="Script" uid="uid://bm6fdaey7ptga" path="res://checkpointTest.gd" id="6_fo1bt"]
+[ext_resource type="Script" uid="uid://j43bwmnys223" path="res://cutscenetest.gd" id="6_nxn40"]
+[ext_resource type="PackedScene" uid="uid://d25qvqwg4msba" path="res://cutscene_camera.tscn" id="7_nxn40"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_uumwy"]
 
@@ -26,6 +28,10 @@ sky = SubResource("Sky_tfcug")
 [sub_resource type="BoxShape3D" id="BoxShape3D_fo1bt"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_nxn40"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ulmhk"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_euq0r"]
 
 [node name="Node3D" type="Node3D"]
 
@@ -49,6 +55,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5
 environment = SubResource("Environment_xhyw3")
 
 [node name="Exit" parent="." instance=ExtResource("4_xhyw3")]
+top_level = true
 
 [node name="Ring2toRing1" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.233107)
@@ -75,6 +82,21 @@ shape = SubResource("BoxShape3D_fo1bt")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Checkpoint"]
 mesh = SubResource("BoxMesh_nxn40")
 
+[node name="cutscenetest" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6930003, 0, 0)
+script = ExtResource("6_nxn40")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cutscenetest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03743136, 0)
+shape = SubResource("CylinderShape3D_ulmhk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="cutscenetest"]
+mesh = SubResource("CylinderMesh_euq0r")
+
+[node name="cutsceneCamera" parent="." instance=ExtResource("7_nxn40")]
+
 [connection signal="body_entered" from="Ring2toRing1" to="Ring2toRing1" method="_on_body_entered"]
 [connection signal="body_entered" from="Ring2toRing1" to="saverloaderRing2" method="_on_ring_2_to_ring_1_body_entered"]
 [connection signal="body_entered" from="Checkpoint" to="Checkpoint" method="_on_body_entered"]
+[connection signal="body_entered" from="cutscenetest" to="cutscenetest" method="_on_body_entered"]
+[connection signal="body_exited" from="cutscenetest" to="cutscenetest" method="_on_body_exited"]

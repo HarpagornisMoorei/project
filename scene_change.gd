@@ -15,7 +15,7 @@ func _change(id, x): #load scene
 	
 	if id != 3 and x == "write": 
 		if slotSignal.slotID == 1:  #change save directory
-			file = FileAccess.open("user://saveSlot1Scene.json", FileAccess.WRITE) #save
+			file = FileAccess.open("user://Slot1/saveScene.json", FileAccess.WRITE) #save
 			print("try written to slot1")
 		elif slotSignal.slotID == 2:
 			file = FileAccess.open("user://Slot2/saveScene.json", FileAccess.WRITE) #save

@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://cypj50xfojhcj"]
+[gd_scene load_steps=20 format=3 uid="uid://cypj50xfojhcj"]
 
 [ext_resource type="PackedScene" uid="uid://dqwyt2f6fb2gu" path="res://player.tscn" id="1_irndh"]
 [ext_resource type="Script" uid="uid://bgq6x2mohiqt1" path="res://test.gd" id="2_noarx"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://cx45g5ueu1ath" path="res://portalPositionManager.gd" id="6_wc5p8"]
 [ext_resource type="PackedScene" uid="uid://d1klqdq5x85q4" path="res://exit.tscn" id="7_wc5p8"]
 [ext_resource type="Script" uid="uid://c16fcjqxfuumo" path="res://SpawnTest.gd" id="8_jsk3o"]
+[ext_resource type="PackedScene" uid="uid://d25qvqwg4msba" path="res://cutscene_camera.tscn" id="9_4arys"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_88owh"]
 
@@ -88,6 +89,7 @@ texture = SubResource("CurveXYZTexture_a0tk4")
 script = ExtResource("4_r3fl7")
 
 [node name="Exit" parent="." instance=ExtResource("7_wc5p8")]
+top_level = true
 
 [node name="ProximityDialog" type="Node3D" parent="."]
 
@@ -115,6 +117,8 @@ mesh = SubResource("BoxMesh_4arys")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 shape = SubResource("BoxShape3D_6iypd")
+
+[node name="cutsceneCamera" parent="." instance=ExtResource("9_4arys")]
 
 [connection signal="body_entered" from="portal2" to="Player" method="_on_portal_2_body_entered"]
 [connection signal="body_entered" from="portal2" to="portal2" method="_on_body_entered"]

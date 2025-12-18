@@ -140,6 +140,13 @@ offset_bottom = 8.0
 scale = Vector2(3.269261, 1.9631169)
 text = "X"
 
+[node name="Button" type="Button" parent="Slots"]
+visible = false
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(24.387405, 26.562948)
+
 [node name="Options" type="Control" parent="."]
 visible = false
 layout_mode = 3

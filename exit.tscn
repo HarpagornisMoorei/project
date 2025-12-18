@@ -1,36 +1,100 @@
-[gd_scene load_steps=4 format=3 uid="uid://d1klqdq5x85q4"]
+[gd_scene load_steps=8 format=3 uid="uid://d1klqdq5x85q4"]
 
 [ext_resource type="Script" uid="uid://b6tvmdbupp42b" path="res://exit_button.gd" id="1_6sfst"]
 [ext_resource type="Script" uid="uid://y1luti8odgm3" path="res://exit.gd" id="1_24kvk"]
+[ext_resource type="Script" uid="uid://bp5fnhj5012ae" path="res://margin_container.gd" id="2_d0uvg"]
 [ext_resource type="Script" uid="uid://cvv60q4jqs134" path="res://resume_button.gd" id="2_mlcv5"]
+[ext_resource type="Script" uid="uid://ddhovcpxbrp8d" path="res://sensitivity.gd" id="3_a414d"]
+[ext_resource type="Script" uid="uid://bvh1oigvwyisc" path="res://settings.gd" id="5_286a5"]
+[ext_resource type="Script" uid="uid://d6wn31glokck" path="res://expetmient.gd" id="6_286a5"]
 
 [node name="Exit" type="Control"]
+process_mode = 3
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_mode = 2
+mouse_filter = 2
 script = ExtResource("1_24kvk")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="Control" type="Control" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -18.0
-offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("5_286a5")
+
+[node name="Settings" type="MarginContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Settings"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+
+[node name="Sensitivity" type="HSlider" parent="Control/Settings/VBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+min_value = 0.005
+max_value = 0.02
+step = 0.001
+value = 0.005
+tick_count = 10
+script = ExtResource("3_a414d")
+
+[node name="exitSettings" type="Button" parent="Control"]
+top_level = true
+layout_mode = 0
+offset_left = 685.0
+offset_top = 208.0
+offset_right = 702.0
+offset_bottom = 239.0
+scale = Vector2(2.716743, 1.9174534)
+text = "x"
+script = ExtResource("6_286a5")
+
+[node name="Buttons" type="Control" parent="."]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("2_d0uvg")
+
+[node name="MarginContainer" type="MarginContainer" parent="Buttons"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Buttons/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
 theme_override_constants/separation = 100
 
-[node name="ResumeButton" type="Button" parent="MarginContainer/VBoxContainer"]
+[node name="ResumeButton" type="Button" parent="Buttons/MarginContainer/VBoxContainer"]
 process_mode = 3
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
@@ -39,7 +103,7 @@ size_flags_vertical = 4
 text = "Resume"
 script = ExtResource("2_mlcv5")
 
-[node name="SettingsButton" type="Button" parent="MarginContainer/VBoxContainer"]
+[node name="SettingsButton" type="Button" parent="Buttons/MarginContainer/VBoxContainer"]
 process_mode = 3
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
@@ -47,7 +111,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Settings"
 
-[node name="ExitButton" type="Button" parent="MarginContainer/VBoxContainer"]
+[node name="ExitButton" type="Button" parent="Buttons/MarginContainer/VBoxContainer"]
 process_mode = 3
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
@@ -57,23 +121,10 @@ mouse_force_pass_scroll_events = false
 text = "Exit"
 script = ExtResource("1_6sfst")
 
-[node name="SettingsButtons" type="MarginContainer" parent="."]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsButtons"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="HSlider" type="HSlider" parent="SettingsButtons/VBoxContainer"]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-
-[connection signal="pressed" from="MarginContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="drag_ended" from="Control/Settings/VBoxContainer/Sensitivity" to="Control/Settings/VBoxContainer/Sensitivity" method="_on_drag_ended"]
+[connection signal="pressed" from="Control/exitSettings" to="Control" method="_on_exit_settings_pressed"]
+[connection signal="pressed" from="Control/exitSettings" to="Buttons" method="_on_exit_settings_pressed"]
+[connection signal="pressed" from="Buttons/MarginContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Buttons/MarginContainer/VBoxContainer/SettingsButton" to="Control" method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Buttons/MarginContainer/VBoxContainer/SettingsButton" to="Buttons" method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Buttons/MarginContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

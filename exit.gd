@@ -4,6 +4,11 @@ extends Control
 
 func _ready() -> void:
 	self.visible=false
+	var file = FileAccess.open("user://options.json", FileAccess.READ)
+	var getFile = file.get_as_text()
+	var savedData = JSON.parse_string(getFile)
+	
+
 #default visibility
 
 func _input(event: InputEvent) -> void:

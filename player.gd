@@ -4,17 +4,18 @@ extends CharacterBody3D
 @onready var globalPositionPlayer = playerPosition.globalPosition
 @export var jump_impulse = 9.81
 @onready var _camera_pivot := get_node("CameraPivot") as Node3D
-@export_range(0.0, 1.0) var mouse_sensitivity = 0.01
+@export_range(0.0, 1.0) var mouse_sensitivity =0.01
 @export var tilt_limit = deg_to_rad(75)
 @export var CursorVisible: bool  = false
 @export var axis = Vector3(0,1,0)
 @onready var t =5 ;
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		
 		_camera_pivot.rotation.x -= event.relative.y * mouse_sensitivity
-
+		
 		# Prevent the camera from rotating too far up or down.
 		_camera_pivot.rotation.x = clampf(_camera_pivot.rotation.x, -tilt_limit, tilt_limit)
 		_camera_pivot.rotation.y += -event.relative.x * mouse_sensitivity
@@ -22,12 +23,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 var target_velocity = Vector3(0,1,0)
 func _ready() -> void:
+	mouse_sensitivity =settingsVar.n
+	settingsVar.sensitivity.connect(_sensitivity)
 	print(globalPositionPlayer, "POSITION")
 	position = playerPosition.globalPosition
-
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
-
+func _sensitivity(n):
+	mouse_sensitivity =n
+	
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_pressed("nextDialogue"):

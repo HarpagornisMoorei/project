@@ -24,6 +24,8 @@ dialogBox="*res://dialogManager.gd"
 playerPosition="*res://player_position.gd"
 slotSignal="*res://slot_signal.gd"
 saveOptions="*res://save_options.gd"
+settingsVar="*res://settings_var.gd"
+CutsceneSignal="*res://cutscene_signal.gd"
 
 [display]
 
