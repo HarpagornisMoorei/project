@@ -12,7 +12,7 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node3D) -> void:
-	playerPosition.playerPosition.emit(Vector3(-9.5,0,2), false)
+	playerPosition.playerPosition.emit(Vector3(-9.5,0,2),Vector3(0,0,0), false)
 
 	SceneChange.ChangeScene.emit(1, "change") #change scene
 

@@ -13,7 +13,7 @@ func _writeDialogue(texts):
 		print(texts[n])
 		visibilityoff.emit(true) # visible
 		self.text = texts[n]
-		await dialogBox.nextDialog #awaits signal
+		await dialogBox.nextDialog #awaits signal to continue
 		
 	self.text= ""
 	visibilityoff.emit(false) # invisible

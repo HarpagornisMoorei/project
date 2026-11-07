@@ -1,5 +1,5 @@
 extends CharacterBody3D
-@export var v = 2
+@export var v = 10
 @export var g = 9.81
 @onready var globalPositionPlayer = playerPosition.globalPosition
 @export var jump_impulse = 9.81
@@ -9,7 +9,7 @@ extends CharacterBody3D
 @export var CursorVisible: bool  = false
 @export var axis = Vector3(0,1,0)
 @onready var t =5 ;
-
+@onready var scene = SceneChange.currentScene
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -22,12 +22,30 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 
 var target_velocity = Vector3(0,1,0)
+
 func _ready() -> void:
-	mouse_sensitivity =settingsVar.n
-	settingsVar.sensitivity.connect(_sensitivity)
+	print("currentScene",scene)
+	mouse_sensitivity =settingsVar.n #load sensitivity
+	settingsVar.sensitivity.connect(_sensitivity)  #connect sensitivity signal
+	healthSignal.dead.connect(_resetPosition)  #connect health signal
 	print(globalPositionPlayer, "POSITION")
-	position = playerPosition.globalPosition
+	position = playerPosition.globalPosition #load position
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_camera_pivot.rotation_degrees =playerPosition.globalRotation
+	$Pivot.rotation_degrees +=   playerPosition.globalRotation
+	print("currentPose",playerPosition.savedPosition)
+	
+func _resetPosition(dead): #reset position if dead
+	if dead == true:
+		await get_tree().create_timer(1).timeout
+		scene = SceneChange.currentScene #load last saved scene
+		
+		
+		playerPosition.playerPosition.emit(playerPosition.savedPosition,playerPosition.savedRotation, true) #load last saved position
+		
+		
+		SceneChange.ChangeScene.emit(scene,"change") #load last saved scene
+		
 func _sensitivity(n):
 	mouse_sensitivity =n
 	
@@ -35,6 +53,7 @@ func _sensitivity(n):
 func _input(event: InputEvent) -> void:
 	if Input.is_action_pressed("nextDialogue"):
 		dialogBox.nextDialog.emit()
+
 	if Input.is_action_pressed("false"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		
@@ -59,7 +78,6 @@ func _physics_process(delta):
 	if Input.is_action_pressed("move forward"):
 		direction.z -= cos(_camera_pivot.rotation.y)
 		direction.x -= sin(_camera_pivot.rotation.y) 
-		
 	if Input.is_action_pressed("move backward"):
 		direction.z += cos(_camera_pivot.rotation.y)
 		direction.x += sin(_camera_pivot.rotation.y)

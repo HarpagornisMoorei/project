@@ -1,11 +1,16 @@
 extends Node
 var file
+var currentScene
 signal ChangeScene(id, x) #if x =3 dont write to file
 func _ready():
-	ChangeScene.connect(_change)
 	
+	ChangeScene.connect(_change)
+
 func _change(id, x): #load scene
+	
+	
 	if x == "change":
+		await get_tree().create_timer(1.0).timeout
 		if id == 1:
 			get_tree().change_scene_to_file("res://node_3d.tscn")
 		if id == 2:
@@ -24,7 +29,7 @@ func _change(id, x): #load scene
 		savedData["sceneID"]=id
 		var json = JSON.stringify(savedData)
 		file.store_string(json)
-		
+		currentScene = id
 		print("written to slot2", slotSignal.slotID)
 		print("written")
 		file.close()  

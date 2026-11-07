@@ -4,8 +4,9 @@ extends Area3D
 
 
 func _on_body_entered(body: Node3D) -> void:
-	playerPosition.playerPosition.emit(position, true)
+	playerPosition.playerPosition.emit(position,Vector3(0,0,0), true)
+	playerPosition.savedPosition = position
 	SceneChange.ChangeScene.emit(1, "write")
-		
+	
 	
 	pass # Replace with function body.

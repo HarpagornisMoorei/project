@@ -9,6 +9,7 @@ func _ready() -> void:
 
 func _on_pressed() -> void:
 	slotSignal.slotID = 2
+	slotSignal.slot.emit(2)
 	var dir = DirAccess.make_dir_absolute("user://Slot2") #Create slot2
 	if FileAccess.file_exists("user://Slot2/savePosition.json") == false:
 		filePosition = FileAccess.open("user://Slot2/savePosition.json", FileAccess.WRITE)
@@ -36,6 +37,9 @@ func _on_pressed() -> void:
 	playerPosition.globalPosition.y = savedDataP["positionY"] #initialize position
 	playerPosition.globalPosition.x = savedDataP["positionX"]
 	playerPosition.globalPosition.z = savedDataP["positionZ"]
+	playerPosition.globalRotation.y = savedDataP["rotationY"] #initialize rotaiton
+	playerPosition.globalRotation.x = savedDataP["rotationX"]
+	playerPosition.globalRotation.z = savedDataP["rotationZ"]
 	SceneChange.ChangeScene.emit(SceneID, "change") #change scene
 	fileScene.close()
 	filePosition.close()

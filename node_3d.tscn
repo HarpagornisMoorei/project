@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://cypj50xfojhcj"]
+[gd_scene load_steps=27 format=3 uid="uid://cypj50xfojhcj"]
 
 [ext_resource type="PackedScene" uid="uid://dqwyt2f6fb2gu" path="res://player.tscn" id="1_irndh"]
 [ext_resource type="Script" uid="uid://bgq6x2mohiqt1" path="res://test.gd" id="2_noarx"]
@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://d1klqdq5x85q4" path="res://exit.tscn" id="7_wc5p8"]
 [ext_resource type="Script" uid="uid://c16fcjqxfuumo" path="res://SpawnTest.gd" id="8_jsk3o"]
 [ext_resource type="PackedScene" uid="uid://d25qvqwg4msba" path="res://cutscene_camera.tscn" id="9_4arys"]
+[ext_resource type="Script" uid="uid://x85eqcb2m50k" path="res://damage_block.gd" id="10_6iypd"]
+[ext_resource type="Script" uid="uid://g4o630meu4la" path="res://dialog_npc.gd" id="11_tereu"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_88owh"]
 
@@ -29,6 +31,17 @@
 [sub_resource type="BoxMesh" id="BoxMesh_4arys"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6iypd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6iypd"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_tereu"]
+albedo_color = Color(1, 0.13335153, 0.13335153, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cdqbm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_cdqbm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_imku0"]
 
 [node name="Main" type="Node3D"]
 
@@ -120,7 +133,30 @@ shape = SubResource("BoxShape3D_6iypd")
 
 [node name="cutsceneCamera" parent="." instance=ExtResource("9_4arys")]
 
+[node name="damageBlock" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6478126, -3.9056058)
+script = ExtResource("10_6iypd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="damageBlock"]
+mesh = SubResource("BoxMesh_6iypd")
+surface_material_override/0 = SubResource("ORMMaterial3D_tereu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="damageBlock"]
+shape = SubResource("BoxShape3D_cdqbm")
+
+[node name="dialogNpc" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2910523, 5.6372247)
+script = ExtResource("11_tereu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="dialogNpc"]
+mesh = SubResource("BoxMesh_cdqbm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="dialogNpc"]
+shape = SubResource("BoxShape3D_imku0")
+
 [connection signal="body_entered" from="portal2" to="Player" method="_on_portal_2_body_entered"]
 [connection signal="body_entered" from="portal2" to="portal2" method="_on_body_entered"]
 [connection signal="body_entered" from="portal2" to="saverloader" method="_on_portal_2_body_entered"]
 [connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]
+[connection signal="body_entered" from="damageBlock" to="damageBlock" method="_on_body_entered"]
+[connection signal="body_entered" from="dialogNpc" to="dialogNpc" method="_on_body_entered"]

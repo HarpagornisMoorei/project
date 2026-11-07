@@ -1,0 +1,83 @@
+[gd_scene load_steps=4 format=3 uid="uid://f1ii7k3u4xl6"]
+
+[ext_resource type="Script" uid="uid://dx1uxix71n7l6" path="res://you_died.gd" id="1_ohfjo"]
+[ext_resource type="Script" uid="uid://0a1yti66nuoi" path="res://healthBar.gd" id="1_x67na"]
+[ext_resource type="Script" uid="uid://bckyj1w6vfb74" path="res://currency.gd" id="3_cjmft"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="You died" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_ohfjo")
+
+[node name="MarginContainer" type="MarginContainer" parent="You died"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="You died/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="RichTextLabel" type="RichTextLabel" parent="You died/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "YOU DIED"
+fit_content = true
+autowrap_mode = 0
+
+[node name="health" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Bar" type="ColorRect" parent="health"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 29.0
+offset_right = 236.0
+offset_bottom = 32.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_x67na")
+
+[node name="Bar2" type="ColorRect" parent="health/Bar"]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 3.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0, 0, 0, 1)
+
+[node name="Currency" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 1831.0
+offset_right = 1871.0
+offset_bottom = 40.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Currency"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_cjmft")

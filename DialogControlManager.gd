@@ -2,7 +2,7 @@ extends Control
 #VisibleInvisible
 func _ready() -> void:
 	self.visible = false
-	$MarginContainer/VBoxContainer/Panel/RichTextLabel.visibilityoff.connect(_hideShow)
+	$MarginContainer/VBoxContainer/Panel/BoxContainer/RichTextLabel.visibilityoff.connect(_hideShow)
 	pass # Replace with function body.
 
 

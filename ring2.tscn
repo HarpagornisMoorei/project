@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dsv54llb5k4g4"]
+[gd_scene load_steps=33 format=3 uid="uid://dsv54llb5k4g4"]
 
 [ext_resource type="PackedScene" uid="uid://dqwyt2f6fb2gu" path="res://player.tscn" id="1_hu2nu"]
 [ext_resource type="Script" uid="uid://ciad37phvnpva" path="res://ring_2_to_ring_1.gd" id="3_xhyw3"]
@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://bm6fdaey7ptga" path="res://checkpointTest.gd" id="6_fo1bt"]
 [ext_resource type="Script" uid="uid://j43bwmnys223" path="res://cutscenetest.gd" id="6_nxn40"]
 [ext_resource type="PackedScene" uid="uid://d25qvqwg4msba" path="res://cutscene_camera.tscn" id="7_nxn40"]
+[ext_resource type="Script" uid="uid://dari46cifvkg" path="res://gainmoney.gd" id="8_ulmhk"]
+[ext_resource type="Script" uid="uid://brbi82wogxaii" path="res://npctestDelete.gd" id="9_euq0r"]
+[ext_resource type="Script" uid="uid://c8cldh7mvpqpb" path="res://loot.gd" id="10_yk1e8"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_uumwy"]
 
@@ -33,9 +36,47 @@ sky = SubResource("Sky_tfcug")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_euq0r"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_euq0r"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yk1e8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6a0kh"]
+albedo_color = Color(0, 1, 0.06666667, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_euq0r"]
+
+[sub_resource type="Curve3D" id="Curve3D_euq0r"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 3.7964134, 3.3906865, -2.9781053, 0, 0, 0, 0, 0, 0, 3.930563, 3.3906865, 3.0317647, 0, 0, 0, 0, 0, 0, -3.9842215, 3.3906865, 2.8707864, 0, 0, 0, 0, 0, 0, -4.11837, 3.3906865, -2.8707862),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_6a0kh"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_euq0r"]
+shading_mode = 0
+albedo_color = Color(0.8366024, 0.89676434, 0, 1)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_euq0r"]
+vertices = PackedVector3Array(-32.372467, -0.022686005, -30, -32.372467, -0.022686005, 30, 27.627533, -0.022686005, 30, 27.627533, -0.022686005, -30)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+sample_partition_type = 1
+geometry_source_geometry_mode = 1
+agent_radius = 0.0
+agent_max_climb = 4.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_pvf4w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dtgir"]
+albedo_color = Color(0.7196556, 0.38989714, 0.3520433, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rrrfp"]
+
 [node name="Node3D" type="Node3D"]
 
-[node name="Ground" type="StaticBody3D" parent="."]
+[node name="Ground" type="StaticBody3D" parent="." groups=["navigation_mesh_source_group"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
@@ -95,8 +136,51 @@ mesh = SubResource("CylinderMesh_euq0r")
 
 [node name="cutsceneCamera" parent="." instance=ExtResource("7_nxn40")]
 
+[node name="gainmoney" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0057898, 0, 3.8499641)
+script = ExtResource("8_ulmhk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="gainmoney"]
+shape = SubResource("BoxShape3D_euq0r")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="gainmoney"]
+mesh = SubResource("BoxMesh_yk1e8")
+surface_material_override/0 = SubResource("StandardMaterial3D_6a0kh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.574227, 1.4444172, 0)
+mesh = SubResource("BoxMesh_euq0r")
+script = ExtResource("9_euq0r")
+
+[node name="spawnPath" type="Path3D" parent="."]
+curve = SubResource("Curve3D_euq0r")
+
+[node name="spawnLocation" type="PathFollow3D" parent="spawnPath"]
+transform = Transform3D(-0.999751, 0, -0.02231592, 0, 0.99999905, 0, 0.022315945, 0, -0.9997498, 3.7964134, 3.3906865, -2.9781053)
+
+[node name="NPC" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_6a0kh")
+surface_material_override/0 = SubResource("ORMMaterial3D_euq0r")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." groups=["navigation_mesh_source_group"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3724675, -0.4773141, 0)
+navigation_mesh = SubResource("NavigationMesh_euq0r")
+
+[node name="Loot" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.818287, 0, 2.6162121)
+script = ExtResource("10_yk1e8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Loot"]
+mesh = SubResource("BoxMesh_pvf4w")
+surface_material_override/0 = SubResource("StandardMaterial3D_dtgir")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Loot"]
+shape = SubResource("BoxShape3D_rrrfp")
+
 [connection signal="body_entered" from="Ring2toRing1" to="Ring2toRing1" method="_on_body_entered"]
 [connection signal="body_entered" from="Ring2toRing1" to="saverloaderRing2" method="_on_ring_2_to_ring_1_body_entered"]
 [connection signal="body_entered" from="Checkpoint" to="Checkpoint" method="_on_body_entered"]
 [connection signal="body_entered" from="cutscenetest" to="cutscenetest" method="_on_body_entered"]
 [connection signal="body_exited" from="cutscenetest" to="cutscenetest" method="_on_body_exited"]
+[connection signal="body_entered" from="gainmoney" to="gainmoney" method="_on_body_entered"]
+[connection signal="body_entered" from="Loot" to="Loot" method="_on_body_entered"]
